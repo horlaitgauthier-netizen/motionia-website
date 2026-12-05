@@ -1,0 +1,10 @@
+{
+  "name": "motionai-website",
+  "version": "1.0.0",
+  "description": "Site commercial de MotionAI : automatisation de tests BDD pilotée par IA et maintenance via un portail web.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "UNLICENSED"
+}
