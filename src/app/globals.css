@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   MotionIA design tokens: "Dark Premium".
+   Colors come from the brand specification; use them through the
+   Tailwind utilities they generate (bg-ink, text-muted, border-line…).
+   --------------------------------------------------------------- */
+@theme {
+  --color-ink: #0b1220;        /* primary background */
+  --color-ink-2: #111c2e;      /* secondary background */
+  --color-ink-3: #16233a;      /* raised surfaces */
+  --color-line: #25334a;       /* borders */
+  --color-line-soft: #1b2840;
+  --color-fg: #f5f7fa;         /* main text */
+  --color-muted: #a7b4c7;      /* secondary text */
+  --color-subtle: #7d8ba1;
+  --color-sky: #32a8ff;        /* primary accent */
+  --color-violet: #6c63ff;     /* secondary accent */
+  --color-success: #3ccf91;
+  --color-danger: #ff6b6b;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --animate-flow: flow 3.2s linear infinite;
+  --animate-pulse-soft: pulse-soft 2.6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes flow {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(400%); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-ink font-sans text-fg antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-sky) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Gradient text for key words in headlines. */
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-fg) 10%, var(--color-sky) 55%, var(--color-violet) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Thin gradient border on premium surfaces. */
+  .surface {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--color-ink-2) 92%, white 2%), var(--color-ink-2));
+    border: 1px solid var(--color-line);
+  }
+  .glow-border {
+    position: relative;
+    isolation: isolate;
+  }
+  .glow-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, color-mix(in oklab, var(--color-sky) 70%, transparent), transparent 35%, transparent 65%, color-mix(in oklab, var(--color-violet) 70%, transparent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+  }
+  /* Subtle engineering grid used behind hero sections. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-line) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 45%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
