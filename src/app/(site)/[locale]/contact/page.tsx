@@ -22,7 +22,7 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
       <PageHero {...contact.hero} />
       <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
         <div className="surface rounded-3xl p-6 sm:p-10">
-          <ContactForm texts={{ contact, forms: dict.forms }} privacyHref={href(locale, 'privacy')} />
+          <ContactForm texts={{ contact, forms: dict.forms }} privacyHref={href(locale, 'privacy')} locale={locale} />
         </div>
         <aside className="space-y-6">
           <div className="glow-border rounded-3xl bg-linear-to-b from-ink-3 to-ink-2 p-7">

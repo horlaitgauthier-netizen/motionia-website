@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { ShieldAlert } from 'lucide-react';
 import type { Dictionary } from '@/i18n/dictionaries/en';
+import type { Locale } from '@/i18n/config';
 import { assessmentOptions, assessmentSchema, type AssessmentSelect } from '@/lib/forms/schemas';
 import { Button } from '@/components/ui/button';
 import { ConsentField, HoneypotField, SelectField, TextAreaField, TextField } from './fields';
@@ -34,9 +35,9 @@ function FormSection({ id, index, title, text, children }: { id: string; index: 
  * Initial lead qualification. Frontend validation only: no automatic score and no quotation.
  * Select values are stable keys (see assessmentOptions), independent of the display language.
  */
-export function AssessmentForm({ texts, privacyHref }: { texts: Texts; privacyHref: string }) {
+export function AssessmentForm({ texts, privacyHref, locale }: { texts: Texts; privacyHref: string; locale: Locale }) {
   const { assessment: a, forms } = texts;
-  const { errors, status, hasErrors, onSubmit, onChange } = useValidatedForm(assessmentSchema, 'assessment');
+  const { errors, status, hasErrors, onSubmit, onChange } = useValidatedForm(assessmentSchema, 'assessment', locale);
   const [hasHardware, setHasHardware] = useState(false);
 
   const err = (field: keyof typeof errors) => (errors[field] ? forms.errors[errors[field]] : undefined);

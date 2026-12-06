@@ -590,6 +590,19 @@ export const fr: Dictionary = {
     ],
   },
 
+  acknowledgement: {
+    subject: 'Nous avons bien reçu votre demande – MotionIA',
+    greeting: 'Bonjour,',
+    received: {
+      contact: 'Merci d’avoir contacté MotionIA. Nous avons bien reçu votre message et un ingénieur qualité vous répondra rapidement.',
+      assessment: 'Merci pour votre demande d’évaluation. Nous avons bien reçu les informations sur votre application et un ingénieur qualité reviendra rapidement vers vous pour en discuter la portée et la complexité.',
+    },
+    followUp: 'Pour toute précision, répondez simplement à cet e-mail ou écrivez-nous sur WhatsApp au +32 479 91 65 04.',
+    signOff: 'Cordialement,',
+    signature: 'L’équipe MotionIA',
+    notice: 'Cet e-mail a été envoyé automatiquement suite à une demande effectuée sur motionia.be. Si vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer ce message.',
+  },
+
   notFound: {
     title: 'Cette page n’existe pas.',
     text: 'Le lien est peut-être erroné, ou la page a été déplacée.',

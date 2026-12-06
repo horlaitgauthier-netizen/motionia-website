@@ -27,7 +27,7 @@ export default async function AssessmentPage({ params }: PageProps<'/[locale]/re
         </ul>
       </PageHero>
       <Container className="py-16 sm:py-20">
-        <AssessmentForm texts={{ assessment: assessmentForm, forms: dict.forms }} privacyHref={href(locale, 'privacy')} />
+        <AssessmentForm texts={{ assessment: assessmentForm, forms: dict.forms }} privacyHref={href(locale, 'privacy')} locale={locale} />
       </Container>
     </>
   );

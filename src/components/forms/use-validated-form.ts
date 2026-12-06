@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { readForm, validate, type FormErrors, type Schema } from '@/lib/forms/validation';
 import { submitForm, type FormKind, type SubmitResult } from '@/lib/forms/submit';
+import type { Locale } from '@/i18n/config';
 
 type Status = 'idle' | 'submitting' | SubmitResult['status'];
 
@@ -10,7 +11,7 @@ type Status = 'idle' | 'submitting' | SubmitResult['status'];
  * Shared behavior of the website forms: validate on submit, focus the first invalid field,
  * re-validate a field as soon as it is corrected, then hand the values to the submit handler.
  */
-export function useValidatedForm<F extends string>(schema: Schema<F>, kind: FormKind) {
+export function useValidatedForm<F extends string>(schema: Schema<F>, kind: FormKind, locale: Locale) {
   const [errors, setErrors] = useState<FormErrors<F>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [attempted, setAttempted] = useState(false);
@@ -35,7 +36,7 @@ export function useValidatedForm<F extends string>(schema: Schema<F>, kind: Form
     const honeypot = new FormData(form).get('website');
     let result: SubmitResult;
     try {
-      result = await submitForm(kind, { ...values, website: typeof honeypot === 'string' ? honeypot : '' });
+      result = await submitForm(kind, { ...values, website: typeof honeypot === 'string' ? honeypot : '' }, locale);
     } catch {
       result = { status: 'error' };
     }

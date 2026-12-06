@@ -1,6 +1,9 @@
 'use server';
 
 import { Resend } from 'resend';
+import { defaultLocale, hasLocale, type Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/get-dictionary';
+import { siteConfig } from '@/lib/site';
 import { assessmentSchema, contactSchema } from './schemas';
 import { validate, type FormValues, type Schema } from './validation';
 
@@ -13,6 +16,10 @@ import { validate, type FormValues, type Schema } from './validation';
  *   RESEND_EMAIL_DOMAIN  verified sending domain, set by the Resend integration
  *   FORMS_TO_EMAIL       inbox that receives the requests
  * If one is missing, nothing is sent and the visitor is told so (`not-configured`).
+ *
+ * Once the request is delivered, the visitor receives an automatic acknowledgement in the page
+ * language. It contains fixed text only (no name, no message), so the form cannot be abused to
+ * send arbitrary content to third-party addresses.
  */
 export type FormKind = 'contact' | 'assessment';
 
@@ -26,7 +33,7 @@ const forms = {
   assessment: { schema: assessmentSchema as Schema<string>, title: 'Assessment request', company: 'companyName', name: 'contactName' },
 } as const;
 
-export async function submitForm(kind: FormKind, payload: Record<string, string>): Promise<SubmitResult> {
+export async function submitForm(kind: FormKind, payload: Record<string, string>, locale?: string): Promise<SubmitResult> {
   const form = forms[kind];
   if (!form || typeof payload !== 'object' || payload === null) return { status: 'error' };
 
@@ -66,10 +73,44 @@ export async function submitForm(kind: FormKind, payload: Record<string, string>
       console.error('[forms] Resend rejected the email', kind, error.name, error.message);
       return { status: 'error' };
     }
+    await sendAcknowledgement(resend, {
+      kind,
+      to: values.email.trim(),
+      from: `MotionIA <website@${RESEND_EMAIL_DOMAIN}>`,
+      replyTo: FORMS_TO_EMAIL.split(',')[0].trim(),
+      locale: locale && hasLocale(locale) ? locale : defaultLocale,
+    });
     return { status: 'sent' };
   } catch (error) {
     console.error('[forms] Email delivery failed', kind, error);
     return { status: 'error' };
+  }
+}
+
+/** Best effort: the request itself is already delivered, so a failure here is only logged. */
+async function sendAcknowledgement(
+  resend: Resend,
+  { kind, to, from, replyTo, locale }: { kind: FormKind; to: string; from: string; replyTo: string; locale: Locale },
+) {
+  try {
+    const t = (await getDictionary(locale)).acknowledgement;
+    const paragraphs = [t.greeting, t.received[kind], t.followUp];
+    const { error } = await resend.emails.send({
+      from,
+      to,
+      replyTo,
+      subject: t.subject,
+      text: [...paragraphs, `${t.signOff}\n${t.signature}\n${siteConfig.url}`, `--\n${t.notice}`].join('\n\n'),
+      html:
+        `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1a1a2e;max-width:560px">` +
+        paragraphs.map((p) => `<p>${escape(p)}</p>`).join('') +
+        `<p>${escape(t.signOff)}<br><strong>${escape(t.signature)}</strong><br>` +
+        `<a href="${escape(siteConfig.url)}" style="color:#2563eb">${escape(siteConfig.url.replace(/^https?:\/\//, ''))}</a></p>` +
+        `<p style="margin-top:28px;font-size:12px;color:#6b7280">${escape(t.notice)}</p></div>`,
+    });
+    if (error) console.error('[forms] Acknowledgement rejected', kind, error.name, error.message);
+  } catch (error) {
+    console.error('[forms] Acknowledgement failed', kind, error);
   }
 }
 

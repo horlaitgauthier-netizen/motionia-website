@@ -592,6 +592,20 @@ export const en = {
     ],
   },
 
+  /** Automatic acknowledgement emailed to visitors after a form submission (fixed text, no visitor input). */
+  acknowledgement: {
+    subject: 'We have received your request – MotionIA',
+    greeting: 'Hello,',
+    received: {
+      contact: 'Thank you for contacting MotionIA. We have received your message and a quality engineer will get back to you shortly.',
+      assessment: 'Thank you for your assessment request. We have received the information about your application and a quality engineer will get back to you shortly to discuss its scope and complexity.',
+    },
+    followUp: 'If you have anything to add, simply reply to this email or message us on WhatsApp at +32 479 91 65 04.',
+    signOff: 'Kind regards,',
+    signature: 'The MotionIA team',
+    notice: 'This email was sent automatically following a request made on motionia.be. If you did not make this request, you can ignore this message.',
+  },
+
   notFound: {
     title: 'This page does not exist.',
     text: 'The link may be broken or the page may have moved.',

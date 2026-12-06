@@ -1,6 +1,7 @@
 'use client';
 
 import type { Dictionary } from '@/i18n/dictionaries/en';
+import type { Locale } from '@/i18n/config';
 import { contactSchema, contactSubjects } from '@/lib/forms/schemas';
 import { Button } from '@/components/ui/button';
 import { ConsentField, HoneypotField, SelectField, TextAreaField, TextField } from './fields';
@@ -10,11 +11,12 @@ import { useValidatedForm } from './use-validated-form';
 type Props = {
   texts: { contact: Dictionary['contact']; forms: Dictionary['forms'] };
   privacyHref: string;
+  locale: Locale;
 };
 
-export function ContactForm({ texts, privacyHref }: Props) {
+export function ContactForm({ texts, privacyHref, locale }: Props) {
   const { contact, forms } = texts;
-  const { errors, status, hasErrors, onSubmit, onChange } = useValidatedForm(contactSchema, 'contact');
+  const { errors, status, hasErrors, onSubmit, onChange } = useValidatedForm(contactSchema, 'contact', locale);
   const err = (field: keyof typeof errors) => (errors[field] ? forms.errors[errors[field]] : undefined);
   const common = { texts: { required: forms.required, optional: forms.optional } };
   const f = contact.fields;
