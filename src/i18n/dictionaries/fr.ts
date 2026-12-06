@@ -495,6 +495,10 @@ export const fr: Dictionary = {
       cta: 'Demander une évaluation',
       areaTitle: 'Où nous intervenons',
       area: 'Belgique, Luxembourg, France et partout en Europe. En français et en anglais.',
+      whatsappTitle: 'Plutôt WhatsApp ?',
+      whatsappText: 'Envoyez-nous un message directement, nous répondons généralement dans la journée.',
+      whatsappCta: 'Discuter sur WhatsApp',
+      whatsappLabel: 'Discuter avec MotionIA sur WhatsApp (s’ouvre dans un nouvel onglet)',
     },
   },
 

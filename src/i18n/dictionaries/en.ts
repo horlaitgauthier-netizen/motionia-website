@@ -497,6 +497,10 @@ export const en = {
       cta: 'Request an Assessment',
       areaTitle: 'Where we work',
       area: 'Belgium, Luxembourg, France and across Europe. In English and French.',
+      whatsappTitle: 'Prefer WhatsApp?',
+      whatsappText: 'Send us a message directly, we usually reply within the day.',
+      whatsappCta: 'Chat on WhatsApp',
+      whatsappLabel: 'Chat with MotionIA on WhatsApp (opens in a new tab)',
     },
   },
 
