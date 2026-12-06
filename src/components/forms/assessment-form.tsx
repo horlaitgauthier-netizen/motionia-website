@@ -5,7 +5,7 @@ import { ShieldAlert } from 'lucide-react';
 import type { Dictionary } from '@/i18n/dictionaries/en';
 import { assessmentOptions, assessmentSchema, type AssessmentSelect } from '@/lib/forms/schemas';
 import { Button } from '@/components/ui/button';
-import { ConsentField, SelectField, TextAreaField, TextField } from './fields';
+import { ConsentField, HoneypotField, SelectField, TextAreaField, TextField } from './fields';
 import { FormStatus } from './form-status';
 import { useValidatedForm } from './use-validated-form';
 
@@ -112,8 +112,9 @@ export function AssessmentForm({ texts, privacyHref }: { texts: Texts; privacyHr
           </p>
         </FormSection>
 
-        <ConsentField text={forms.consent} linkLabel={forms.privacyLink} privacyHref={privacyHref} error={err('consent')} />
-        <FormStatus hasErrors={hasErrors} status={status} summary={forms.errors.summary} notConnected={forms.notConnected} />
+        <HoneypotField />
+      <ConsentField text={forms.consent} linkLabel={forms.privacyLink} privacyHref={privacyHref} error={err('consent')} />
+        <FormStatus hasErrors={hasErrors} status={status} texts={{ summary: forms.errors.summary, notConnected: forms.notConnected, sent: forms.sent, failed: forms.failed }} />
         <Button type="submit" size="lg" disabled={status === 'submitting'}>
           {status === 'submitting' ? forms.sending : a.submit}
         </Button>

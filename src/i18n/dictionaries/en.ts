@@ -458,7 +458,7 @@ export const en = {
     required: 'required',
     optional: 'optional',
     select: 'Select…',
-    sending: 'Validating…',
+    sending: 'Sending…',
     errors: {
       required: 'This field is required.',
       email: 'Enter a valid professional email address.',
@@ -470,8 +470,16 @@ export const en = {
     consent: 'I agree that MotionIA processes the information I submit in order to answer my request, as described in the',
     privacyLink: 'privacy notice',
     notConnected: {
-      title: 'Your information is valid, but it has not been sent.',
-      text: 'Online submission is not connected yet in this version of the website. No data has left your browser.',
+      title: 'Your information is valid, but it could not be sent.',
+      text: 'Online submission is temporarily unavailable. Please try again later or contact us by email.',
+    },
+    sent: {
+      title: 'Thank you, your request has been sent.',
+      text: 'A MotionIA quality engineer will get back to you shortly at the email address you provided.',
+    },
+    failed: {
+      title: 'Your request could not be sent.',
+      text: 'Something went wrong on our side. Please try again in a few minutes.',
     },
   },
 
@@ -560,19 +568,19 @@ export const en = {
 
   privacy: {
     title: 'Privacy notice',
-    draft: 'Draft: this notice must be completed and validated before the forms are connected.',
+    draft: 'This notice is being finalised: retention periods and the details of the data controller will be completed shortly.',
     sections: [
       {
         title: 'Data collected',
         text: 'The contact and assessment forms collect professional contact details and information about your application. We only ask for what is needed to answer your request.',
       },
       {
-        title: 'Current status',
-        text: 'In this version of the website, form submissions are validated in your browser only. No personal data is transmitted or stored.',
+        title: 'How your request is handled',
+        text: 'When you submit a form, its content is sent by email to the MotionIA team through Resend, our email delivery provider, using its European region. The website itself does not store your data in a database.',
       },
       {
         title: 'Purpose and retention',
-        text: 'Once submission is enabled, data will be used solely to answer your request and qualify a potential project. Retention periods will be specified here.',
+        text: 'Your data is used solely to answer your request and qualify a potential project. It is not sold, nor used for unrelated marketing, and is kept only as long as needed for that purpose.',
       },
       {
         title: 'Your rights',

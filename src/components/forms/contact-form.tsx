@@ -3,7 +3,7 @@
 import type { Dictionary } from '@/i18n/dictionaries/en';
 import { contactSchema, contactSubjects } from '@/lib/forms/schemas';
 import { Button } from '@/components/ui/button';
-import { ConsentField, SelectField, TextAreaField, TextField } from './fields';
+import { ConsentField, HoneypotField, SelectField, TextAreaField, TextField } from './fields';
 import { FormStatus } from './form-status';
 import { useValidatedForm } from './use-validated-form';
 
@@ -37,9 +37,10 @@ export function ContactForm({ texts, privacyHref }: Props) {
         error={err('subject')}
       />
       <TextAreaField {...common} name="message" label={f.message} required rows={6} error={err('message')} />
+      <HoneypotField />
       <ConsentField text={forms.consent} linkLabel={forms.privacyLink} privacyHref={privacyHref} error={err('consent')} />
 
-      <FormStatus hasErrors={hasErrors} status={status} summary={forms.errors.summary} notConnected={forms.notConnected} />
+      <FormStatus hasErrors={hasErrors} status={status} texts={{ summary: forms.errors.summary, notConnected: forms.notConnected, sent: forms.sent, failed: forms.failed }} />
 
       <Button type="submit" size="lg" disabled={status === 'submitting'}>
         {status === 'submitting' ? forms.sending : contact.submit}

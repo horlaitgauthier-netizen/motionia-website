@@ -149,3 +149,15 @@ export function ConsentField({ text, linkLabel, privacyHref, error }: { text: st
     </div>
   );
 }
+
+/** Anti-spam trap: hidden from people and assistive technologies, so only bots fill it. */
+export function HoneypotField() {
+  return (
+    <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+      <label>
+        Website
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </label>
+    </div>
+  );
+}

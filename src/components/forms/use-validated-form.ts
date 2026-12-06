@@ -32,8 +32,18 @@ export function useValidatedForm<F extends string>(schema: Schema<F>, kind: Form
     }
 
     setStatus('submitting');
-    const result = await submitForm(kind, values);
+    const honeypot = new FormData(form).get('website');
+    let result: SubmitResult;
+    try {
+      result = await submitForm(kind, { ...values, website: typeof honeypot === 'string' ? honeypot : '' });
+    } catch {
+      result = { status: 'error' };
+    }
     setStatus(result.status);
+    if (result.status === 'sent') {
+      form.reset();
+      setAttempted(false);
+    }
   }
 
   /** Clears or updates the error of a field while the visitor corrects it. */

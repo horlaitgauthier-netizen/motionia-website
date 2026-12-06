@@ -456,7 +456,7 @@ export const fr: Dictionary = {
     required: 'obligatoire',
     optional: 'facultatif',
     select: 'Sélectionner…',
-    sending: 'Vérification…',
+    sending: 'Envoi…',
     errors: {
       required: 'Ce champ est obligatoire.',
       email: 'Saisissez une adresse e-mail professionnelle valide.',
@@ -468,8 +468,16 @@ export const fr: Dictionary = {
     consent: 'J’accepte que MotionIA traite les informations transmises afin de répondre à ma demande, comme décrit dans la',
     privacyLink: 'politique de confidentialité',
     notConnected: {
-      title: 'Vos informations sont valides, mais elles n’ont pas été envoyées.',
-      text: 'L’envoi en ligne n’est pas encore activé dans cette version du site. Aucune donnée n’a quitté votre navigateur.',
+      title: 'Vos informations sont valides, mais elles n’ont pas pu être envoyées.',
+      text: 'L’envoi en ligne est temporairement indisponible. Réessayez plus tard ou contactez-nous par e-mail.',
+    },
+    sent: {
+      title: 'Merci, votre demande a bien été envoyée.',
+      text: 'Un ingénieur qualité MotionIA vous répondra rapidement à l’adresse e-mail indiquée.',
+    },
+    failed: {
+      title: 'Votre demande n’a pas pu être envoyée.',
+      text: 'Un problème est survenu de notre côté. Réessayez dans quelques minutes.',
     },
   },
 
@@ -558,19 +566,19 @@ export const fr: Dictionary = {
 
   privacy: {
     title: 'Politique de confidentialité',
-    draft: 'Projet : cette politique doit être complétée et validée avant l’activation de l’envoi des formulaires.',
+    draft: 'Cette politique est en cours de finalisation : les durées de conservation et les coordonnées du responsable du traitement seront bientôt complétées.',
     sections: [
       {
         title: 'Données collectées',
         text: 'Les formulaires de contact et d’évaluation recueillent des coordonnées professionnelles et des informations sur votre application. Nous ne demandons que ce qui est nécessaire pour répondre à votre demande.',
       },
       {
-        title: 'Situation actuelle',
-        text: 'Dans cette version du site, les formulaires sont uniquement vérifiés dans votre navigateur. Aucune donnée personnelle n’est transmise ni conservée.',
+        title: 'Traitement de votre demande',
+        text: 'Lorsque vous envoyez un formulaire, son contenu est transmis par e-mail à l’équipe MotionIA via Resend, notre prestataire d’envoi d’e-mails, dans sa région européenne. Le site lui-même ne conserve pas vos données dans une base de données.',
       },
       {
         title: 'Finalité et conservation',
-        text: 'Une fois l’envoi activé, les données serviront uniquement à répondre à votre demande et à qualifier un éventuel projet. Les durées de conservation seront précisées ici.',
+        text: 'Vos données servent uniquement à répondre à votre demande et à qualifier un éventuel projet. Elles ne sont ni vendues ni utilisées pour du marketing sans rapport, et ne sont conservées que le temps nécessaire à cette finalité.',
       },
       {
         title: 'Vos droits',
