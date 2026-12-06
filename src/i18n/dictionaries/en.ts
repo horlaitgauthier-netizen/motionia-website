@@ -568,8 +568,11 @@ export const en = {
 
   privacy: {
     title: 'Privacy notice',
-    draft: 'This notice is being finalised: retention periods and the details of the data controller will be completed shortly.',
     sections: [
+      {
+        title: 'Data controller',
+        text: 'This website is operated by Aut&motion (company number BE 0736.486.752), represented by Gauthier Horlait, Rue de Sty 10, 4219 Meeffe, Belgium. Email: contact@motionia.be. Phone: +32 479 91 65 04.',
+      },
       {
         title: 'Data collected',
         text: 'The contact and assessment forms collect professional contact details and information about your application. We only ask for what is needed to answer your request.',
@@ -580,11 +583,11 @@ export const en = {
       },
       {
         title: 'Purpose and retention',
-        text: 'Your data is used solely to answer your request and qualify a potential project. It is not sold, nor used for unrelated marketing, and is kept only as long as needed for that purpose.',
+        text: 'Your data is used solely to answer your request and qualify a potential project. It is not sold, nor used for unrelated marketing. Data from requests that do not lead to a collaboration is kept for no longer than 3 years after our last exchange. If a request leads to a collaboration, data is kept for the duration of the business relationship and then for as long as our legal obligations require.',
       },
       {
         title: 'Your rights',
-        text: 'Under the GDPR you have the right to access, rectify and erase your data, and to object to its processing. The contact details of the data controller will be specified here.',
+        text: 'Under the GDPR you have the right to access, rectify and erase your data, to restrict or object to its processing, and to data portability. To exercise these rights, write to contact@motionia.be. You may also lodge a complaint with the Belgian Data Protection Authority (www.dataprotectionauthority.be).',
       },
     ],
   },

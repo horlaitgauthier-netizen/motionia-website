@@ -566,8 +566,11 @@ export const fr: Dictionary = {
 
   privacy: {
     title: 'Politique de confidentialité',
-    draft: 'Cette politique est en cours de finalisation : les durées de conservation et les coordonnées du responsable du traitement seront bientôt complétées.',
     sections: [
+      {
+        title: 'Responsable du traitement',
+        text: 'Ce site est édité par Aut&motion (numéro d’entreprise BE 0736.486.752), représentée par Gauthier Horlait, rue de Sty 10, 4219 Meeffe, Belgique. E-mail : contact@motionia.be. Téléphone : +32 479 91 65 04.',
+      },
       {
         title: 'Données collectées',
         text: 'Les formulaires de contact et d’évaluation recueillent des coordonnées professionnelles et des informations sur votre application. Nous ne demandons que ce qui est nécessaire pour répondre à votre demande.',
@@ -578,11 +581,11 @@ export const fr: Dictionary = {
       },
       {
         title: 'Finalité et conservation',
-        text: 'Vos données servent uniquement à répondre à votre demande et à qualifier un éventuel projet. Elles ne sont ni vendues ni utilisées pour du marketing sans rapport, et ne sont conservées que le temps nécessaire à cette finalité.',
+        text: 'Vos données servent uniquement à répondre à votre demande et à qualifier un éventuel projet. Elles ne sont ni vendues ni utilisées pour du marketing sans rapport. Les données des demandes sans suite sont conservées au maximum 3 ans après le dernier échange. Si la demande aboutit à une collaboration, elles sont conservées pendant la relation commerciale puis le temps requis par nos obligations légales.',
       },
       {
         title: 'Vos droits',
-        text: 'Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement et d’opposition. Les coordonnées du responsable du traitement seront précisées ici.',
+        text: 'Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité. Pour les exercer, écrivez à contact@motionia.be. Vous pouvez également introduire une réclamation auprès de l’Autorité de protection des données (www.autoriteprotectiondonnees.be).',
       },
     ],
   },

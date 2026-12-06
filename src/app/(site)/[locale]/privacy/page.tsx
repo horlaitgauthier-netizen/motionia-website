@@ -1,4 +1,3 @@
-import { TriangleAlert } from 'lucide-react';
 import { resolveLocale } from '@/i18n/server';
 import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/ui/container';
@@ -17,11 +16,7 @@ export default async function PrivacyPage({ params }: PageProps<'/[locale]/priva
     <>
       <PageHero title={privacy.title} />
       <Container className="max-w-3xl py-16 sm:py-20">
-        <p className="flex gap-3 rounded-2xl border border-violet/40 bg-violet/10 px-5 py-4 text-sm text-fg">
-          <TriangleAlert aria-hidden className="size-5 shrink-0 text-violet" />
-          {privacy.draft}
-        </p>
-        <div className="mt-10 space-y-10">
+        <div className="space-y-10">
           {privacy.sections.map((section) => (
             <section key={section.title} aria-label={section.title}>
               <h2 className="text-xl font-semibold">{section.title}</h2>
